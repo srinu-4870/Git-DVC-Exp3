@@ -1,0 +1,46 @@
+schema: '2.0'
+stages:
+  train:
+    cmd: py dvc_train.py
+    deps:
+    - path: data/iris.csv
+      hash: md5
+      md5: 21d441a28bce4417276097df955afc50
+      size: 2928
+    - path: dvc_train.py
+      hash: md5
+      md5: 870f2b6be03df0416374f61b9676343c
+      size: 1432
+    - path: params.yaml
+      hash: md5
+      md5: 1e271469dce17b6daba91e56b28d0077
+      size: 151
+    params:
+      params.yaml:
+        models:
+          v1:
+            n_estimators: 100
+            max_depth: 3
+          v2:
+            n_estimators: 200
+            max_depth: 5
+        train:
+          test_size: 0.2
+          random_state: 42
+    outs:
+    - path: metrics_v1.json
+      hash: md5
+      md5: 9eb89a079f126638ec510f20fd48fc8b
+      size: 97
+    - path: metrics_v2.json
+      hash: md5
+      md5: be90f3d5f17e66a8397bf53e6a5068ae
+      size: 90
+    - path: pipeline_models/random_forest_v1.pkl
+      hash: md5
+      md5: 07807d30073216666c1c00cadd5e1a1b
+      size: 124753
+    - path: pipeline_models/random_forest_v2.pkl
+      hash: md5
+      md5: fd9f88aff1fc3e4b6318680d1974e317
+      size: 325889
